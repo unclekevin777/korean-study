@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>測驗 2–3 級｜韓文學習</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><div class="brand">🇰🇷 韓文學習 <span>TOPIK 1–3</span></div><nav><a href="index.html">首頁</a><a href="alphabet.html">字母筆順</a><a href="syllables.html">音節與發音</a><a href="vocabulary.html">1級單字</a><a href="grammar.html">1級文法</a><a href="vocabulary2.html">2級單字</a><a href="grammar2.html">2級文法</a><a href="vocabulary3.html">3級單字</a><a href="grammar3.html">3級文法</a><a href="flashcards.html">單字閃卡</a><a href="practice.html">測驗1級</a><a href="practice2.html" class=active>測驗2–3級</a></nav></div></header>
+<main class="wrap">
+<h1>測驗（TOPIK 2–3 級）</h1>
+<p class="lead">共 20 題：前 10 題是聽力（按 🔊 聽題目，可重複聽），後 10 題是閱讀（含短段落）。點選答案後立即判分並顯示解析。</p>
+<p class="score" id="score">已答 0 / 20 題，答對 0 題</p>
+<div id="quiz"></div>
+<script>
+var QUESTIONS = [{"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "회의가 끝나면 보고서를 보내 드릴게요.", "options": ["會議結束後我會寄報告書給您。", "會議還沒開始。", "報告書已經寄了。", "請先看報告書。"], "ans": 0, "explain": "-(으)ㄹ게요 表示說話者的承諾。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "이 식당은 음식이 맛있을 뿐만 아니라 가격도 싸요.", "options": ["這家餐廳貴但好吃。", "這家餐廳不但好吃，價格也便宜。", "這家餐廳不好吃。", "這家餐廳價格很貴。"], "ans": 1, "explain": "-(으)ㄹ 뿐만 아니라 是「不但……而且」。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "늦게 일어나는 바람에 버스를 놓쳤어요.", "options": ["早起趕上了公車。", "因為晚起錯過了公車。", "公車來晚了。", "不想搭公車。"], "ans": 1, "explain": "-는 바람에 表示原因導致不好的結果。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "친구가 내일 한국에 온다고 했어요.", "options": ["朋友明天不來韓國。", "朋友說他明天來韓國。", "我想去韓國。", "朋友已經來了。"], "ans": 1, "explain": "-다고 하다 是間接引語，轉述陳述。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "미세먼지가 심하니까 마스크를 쓰세요.", "options": ["因為細懸浮微粒嚴重，請戴口罩。", "請把口罩拿下來。", "今天空氣很好。", "口罩很貴。"], "ans": 0, "explain": "미세먼지 是細懸浮微粒，-(으)니까 表示理由。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "한국어를 공부한 지 이 년이 됐어요.", "options": ["學韓文兩年了。", "兩年後學韓文。", "學了兩個月韓文。", "不想學韓文了。"], "ans": 0, "explain": "-(으)ㄴ 지 表示「……以來」。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "피곤할 텐데 오늘은 일찍 쉬세요.", "options": ["應該很累吧，今天早點休息。", "一點也不累。", "明天再休息。", "請不要休息。"], "ans": 0, "explain": "-(으)ㄹ 텐데 表示推測，常帶關心。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "시장에 가는 김에 과일을 좀 사 왔어요.", "options": ["去市場時順便買了水果。", "市場的水果很貴。", "沒去市場。", "水果已經賣完了。"], "ans": 0, "explain": "-는 김에 是「順便」。"}, {"type": "listen", "q": "聽對話，選出正確的內容。", "audio": "남자: 내일 회의 자료를 준비해 놓았어요? 여자: 네, 어제 다 준비해 놓았어요.", "options": ["資料還沒準備。", "資料昨天已事先準備好。", "會議取消了。", "明天才準備資料。"], "ans": 1, "explain": "-아/어 놓다 表示事先做好放著。"}, {"type": "listen", "q": "聽對話，選出正確的內容。", "audio": "여자: 요즘 물가가 많이 올랐네요. 남자: 네, 그래서 생활비를 줄이려고 노력하고 있어요.", "options": ["物價下跌了。", "男方在努力減少生活費。", "生活費增加了很多。", "女方不想節約。"], "ans": 1, "explain": "물가 是物價，생활비 是生活費。"}, {"type": "read", "q": "비가 올＿＿ 우산을 가져왔어요.（怕下雨，所以帶了傘）", "options": ["까 봐", "면서", "자마자", "수록"], "ans": 0, "explain": "-(으)ㄹ까 봐 表示擔心而採取行動。"}, {"type": "read", "q": "연습＿＿ 잘할 수 있어요.（只有練習才能做好）", "options": ["해야만", "하면서", "하고서", "하든지"], "ans": 0, "explain": "-아/어야만 表示必要條件。"}, {"type": "read", "q": "공부할＿＿ 재미있어져요.（越學越有趣）", "options": ["수록", "만큼", "정도로", "반면에"], "ans": 0, "explain": "-(으)ㄹ수록 是「越……越」。"}, {"type": "read", "q": "다음 글을 읽고 중심 내용을 고르세요.\n최근 많은 사람들이 건강을 위해 운동을 시작하고 있다. 특히 집에서 할 수 있는 운동이 인기를 끌고 있는데, 이는 시간과 장소에 상관없이 할 수 있기 때문이다.", "options": ["운동은 돈이 많이 든다.", "집에서 하는 운동이 인기 있는 이유가 있다.", "사람들은 운동을 싫어한다.", "체육관이 문을 닫았다."], "ans": 1, "explain": "文章說明在家運動受歡迎的原因。"}, {"type": "read", "q": "다음 글을 읽고 알 수 있는 것을 고르세요.\n조사에 따르면 스마트폰 이용 시간이 매년 늘고 있다. 이에 따라 눈 건강을 걱정하는 사람도 많아졌다. 전문가들은 한 시간마다 잠시 쉬는 것이 좋다고 조언한다.", "options": ["스마트폰 이용 시간이 줄고 있다.", "전문가는 쉬지 말라고 한다.", "눈 건강을 걱정하는 사람이 늘었다.", "조사는 실시되지 않았다."], "ans": 2, "explain": "文中說擔心眼睛健康的人變多了。"}, {"type": "read", "q": "그는 친절할＿＿ 성실해요.（他不但親切而且誠實）", "options": ["뿐만 아니라", "리도 없고", "바람에", "김에"], "ans": 0, "explain": "-(으)ㄹ 뿐만 아니라 是遞進表達。"}, {"type": "read", "q": "신발을 신은＿＿ 들어왔어요.（穿著鞋就進來了）", "options": ["채로", "김에", "바람에", "수록"], "ans": 0, "explain": "-(으)ㄴ 채로 表示保持某狀態。"}, {"type": "read", "q": "일하＿＿ 전화를 못 받았어요.（因為忙著工作，沒接到電話）", "options": ["느라고", "면서", "자마자", "도록"], "ans": 0, "explain": "-느라고 表示因忙於某事而耽誤另一事。"}, {"type": "read", "q": "다음 중 환경 보호와 관련이 없는 것은?", "options": ["재활용", "일회용품 줄이기", "탄소 배출 늘리기", "대중교통 이용"], "ans": 2, "explain": "增加碳排放與環境保護無關。"}, {"type": "read", "q": "문제를 해결하기 위해서는 협력이 ＿＿＿.（為了解決問題，需要合作）", "options": ["필요하다", "필요한데", "필요해서", "필요하면"], "ans": 0, "explain": "寫作句型：~이/가 필요하다。"}];
+var answered = 0, correct = 0;
+function renderQuiz(){
+  var box = document.getElementById('quiz');
+  QUESTIONS.forEach(function(q, qi){
+    var card = document.createElement('div'); card.className = 'card';
+    var h = document.createElement('h3');
+    h.textContent = (qi+1) + '. ' + (q.type === 'listen' ? '【聽力】' : '【閱讀】') + q.q;
+    h.style.whiteSpace = 'pre-line';
+    card.appendChild(h);
+    if (q.type === 'listen'){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'speak'; b.textContent = '🔊 播放題目';
+      b.onclick = function(){ speak(q.audio); };
+      card.appendChild(b);
+    }
+    q.options.forEach(function(opt, oi){
+      var btnEl = document.createElement('button');
+      btnEl.type = 'button'; btnEl.className = 'opt';
+      btnEl.textContent = '①②③④'[oi] + ' ' + opt;
+      btnEl.onclick = function(){ answer(card, q, oi, btnEl); };
+      card.appendChild(btnEl);
+    });
+    var ex = document.createElement('div'); ex.className = 'explain';
+    ex.textContent = '解析：' + q.explain + (q.type === 'listen' ? '（音檔內容：' + q.audio + '）' : '');
+    card.appendChild(ex);
+    box.appendChild(card);
+  });
+}
+function answer(card, q, oi, btnEl){
+  if (card.dataset.done) return;
+  card.dataset.done = '1';
+  answered++;
+  var opts = card.querySelectorAll('.opt');
+  opts[q.ans].classList.add('correct');
+  if (oi === q.ans){ correct++; } else { btnEl.classList.add('wrong'); }
+  card.querySelector('.explain').style.display = 'block';
+  document.getElementById('score').textContent =
+    '已答 ' + answered + ' / ' + QUESTIONS.length + ' 題，答對 ' + correct + ' 題' +
+    (answered === QUESTIONS.length ? ' — 完成！' : '');
+}
+document.addEventListener('DOMContentLoaded', renderQuiz);
+</script>
+
+</main>
+<footer><div class="wrap">每天一點點，慢慢累積。화이팅!</div></footer>
+<script src="app.js?v=7"></script>
+</body>
+</html>

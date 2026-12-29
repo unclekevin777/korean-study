@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單字閃卡｜韓文學習</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><div class="brand">🇰🇷 韓文學習 <span>TOPIK 1–3</span></div><nav><a href="index.html">首頁</a><a href="alphabet.html">字母筆順</a><a href="syllables.html">音節與發音</a><a href="vocabulary.html">1級單字</a><a href="grammar.html">1級文法</a><a href="vocabulary2.html">2級單字</a><a href="grammar2.html">2級文法</a><a href="vocabulary3.html">3級單字</a><a href="grammar3.html">3級文法</a><a href="flashcards.html" class=active>單字閃卡</a><a href="practice.html">測驗1級</a><a href="practice2.html">測驗2–3級</a></nav></div></header>
+<main class="wrap">
+<h1>單字閃卡</h1>
+<p class="lead">共 150 張（1、2、3 級各 50 張代表字）。點卡片翻面看中文／英文，按 🔊 聽發音。可依級別篩選或洗牌。</p>
+<div>
+<button type="button" class="speak" onclick="setLevel(0)">全部</button>
+<button type="button" class="speak" onclick="setLevel(1)">1 級</button>
+<button type="button" class="speak" onclick="setLevel(2)">2 級</button>
+<button type="button" class="speak" onclick="setLevel(3)">3 級</button>
+<button type="button" class="speak" onclick="shuffleCards()">🔀 洗牌</button>
+</div>
+<p class="score" id="fc-pos"></p>
+<div class="card" id="fc-card" style="text-align:center;padding:36px 18px;cursor:pointer" onclick="flipCard()">
+<div class="meta" id="fc-level"></div>
+<div id="fc-front" style="font-size:40px;font-weight:700;color:#123a6d"></div>
+<div id="fc-back" style="display:none;font-size:22px;margin-top:10px"></div>
+<div class="meta">點卡片翻面</div>
+</div>
+<div style="text-align:center">
+<button type="button" class="speak" onclick="moveCard(-1)">⬅ 上一張</button>
+<button type="button" class="speak" id="fc-speak">🔊 發音</button>
+<button type="button" class="speak" onclick="moveCard(1)">下一張 ➡</button>
+</div>
+<h2>學習進度勾選</h2>
+<p class="lead">勾選會存在這台裝置的瀏覽器裡，下次打開還在。</p>
+<div class="card" id="progress-box"></div>
+<script>
+var CARDS = [{"ko": "일", "zh": "一", "en": "one", "level": 1}, {"ko": "칠", "zh": "七", "en": "seven", "level": 1}, {"ko": "하나", "zh": "一個（固有數詞）", "en": "one (native)", "level": 1}, {"ko": "여덟", "zh": "八個", "en": "eight (native)", "level": 1}, {"ko": "아침", "zh": "早上", "en": "morning", "level": 1}, {"ko": "시", "zh": "點（時刻）", "en": "o&#x27;clock", "level": 1}, {"ko": "수요일", "zh": "星期三", "en": "Wednesday", "level": 1}, {"ko": "올해", "zh": "今年", "en": "this year", "level": 1}, {"ko": "아버지", "zh": "父親", "en": "father", "level": 1}, {"ko": "동생", "zh": "弟弟／妹妹", "en": "younger sibling", "level": 1}, {"ko": "친구", "zh": "朋友", "en": "friend", "level": 1}, {"ko": "아이", "zh": "孩子", "en": "child", "level": 1}, {"ko": "나이", "zh": "年齡", "en": "age", "level": 1}, {"ko": "후배", "zh": "後輩", "en": "junior", "level": 1}, {"ko": "커피", "zh": "咖啡", "en": "coffee", "level": 1}, {"ko": "닭고기", "zh": "雞肉", "en": "chicken", "level": 1}, {"ko": "딸기", "zh": "草莓", "en": "strawberry", "level": 1}, {"ko": "치즈", "zh": "起司", "en": "cheese", "level": 1}, {"ko": "아이스크림", "zh": "冰淇淋", "en": "ice cream", "level": 1}, {"ko": "가다", "zh": "去", "en": "to go", "level": 1}, {"ko": "공부하다", "zh": "讀書／學習", "en": "to study", "level": 1}, {"ko": "팔다", "zh": "賣", "en": "to sell", "level": 1}, {"ko": "서다", "zh": "站", "en": "to stand", "level": 1}, {"ko": "전화하다", "zh": "打電話", "en": "to call", "level": 1}, {"ko": "모르다", "zh": "不知道", "en": "to not know", "level": 1}, {"ko": "청소하다", "zh": "打掃", "en": "to clean", "level": 1}, {"ko": "학교", "zh": "學校", "en": "school", "level": 1}, {"ko": "식당", "zh": "餐廳", "en": "restaurant", "level": 1}, {"ko": "호텔", "zh": "飯店", "en": "hotel", "level": 1}, {"ko": "자전거", "zh": "腳踏車", "en": "bicycle", "level": 1}, {"ko": "강", "zh": "江／河", "en": "river", "level": 1}, {"ko": "부엌", "zh": "廚房", "en": "kitchen", "level": 1}, {"ko": "크다", "zh": "大", "en": "big", "level": 1}, {"ko": "맛없다", "zh": "不好吃", "en": "not delicious", "level": 1}, {"ko": "어렵다", "zh": "難", "en": "difficult", "level": 1}, {"ko": "행복하다", "zh": "幸福", "en": "happy", "level": 1}, {"ko": "따뜻하다", "zh": "溫暖", "en": "warm", "level": 1}, {"ko": "시끄럽다", "zh": "吵", "en": "noisy", "level": 1}, {"ko": "책", "zh": "書", "en": "book", "level": 1}, {"ko": "휴대폰", "zh": "手機", "en": "cell phone", "level": 1}, {"ko": "돈", "zh": "錢", "en": "money", "level": 1}, {"ko": "춤", "zh": "舞", "en": "dance", "level": 1}, {"ko": "시험", "zh": "考試", "en": "exam", "level": 1}, {"ko": "계획", "zh": "計畫", "en": "plan", "level": 1}, {"ko": "냉장고", "zh": "冰箱", "en": "refrigerator", "level": 1}, {"ko": "눈", "zh": "眼睛／雪", "en": "eye / snow", "level": 1}, {"ko": "다리", "zh": "腿", "en": "leg", "level": 1}, {"ko": "바람", "zh": "風", "en": "wind", "level": 1}, {"ko": "꽃", "zh": "花", "en": "flower", "level": 1}, {"ko": "돼지", "zh": "豬", "en": "pig", "level": 1}, {"ko": "회의", "zh": "會議", "en": "meeting", "level": 2}, {"ko": "대리", "zh": "代理（職稱）", "en": "assistant manager", "level": 2}, {"ko": "연차", "zh": "年假", "en": "annual leave", "level": 2}, {"ko": "확인", "zh": "確認", "en": "confirmation", "level": 2}, {"ko": "성과", "zh": "成果", "en": "achievement", "level": 2}, {"ko": "수정", "zh": "修正", "en": "revision", "level": 2}, {"ko": "정보", "zh": "資訊", "en": "information", "level": 2}, {"ko": "치통", "zh": "牙痛", "en": "toothache", "level": 2}, {"ko": "증상", "zh": "症狀", "en": "symptom", "level": 2}, {"ko": "비타민", "zh": "維他命", "en": "vitamin", "level": 2}, {"ko": "근육", "zh": "肌肉", "en": "muscle", "level": 2}, {"ko": "붕대", "zh": "繃帶", "en": "bandage", "level": 2}, {"ko": "구급차", "zh": "救護車", "en": "ambulance", "level": 2}, {"ko": "긴장", "zh": "緊張", "en": "tension", "level": 2}, {"ko": "자랑스럽다", "zh": "自豪", "en": "to be proud", "level": 2}, {"ko": "궁금하다", "zh": "好奇／想知道", "en": "to be curious", "level": 2}, {"ko": "꼼꼼하다", "zh": "細心", "en": "to be meticulous", "level": 2}, {"ko": "포기하다", "zh": "放棄", "en": "to give up", "level": 2}, {"ko": "화해", "zh": "和解", "en": "reconciliation", "level": 2}, {"ko": "시민", "zh": "市民", "en": "citizen", "level": 2}, {"ko": "광장", "zh": "廣場", "en": "plaza", "level": 2}, {"ko": "규칙", "zh": "規則", "en": "rule", "level": 2}, {"ko": "쓰레기", "zh": "垃圾", "en": "trash", "level": 2}, {"ko": "공연", "zh": "表演", "en": "performance", "level": 2}, {"ko": "할인", "zh": "折扣", "en": "discount", "level": 2}, {"ko": "여행지", "zh": "旅遊地", "en": "travel destination", "level": 2}, {"ko": "환전", "zh": "換匯", "en": "currency exchange", "level": 2}, {"ko": "요금", "zh": "費用／車資", "en": "fare", "level": 2}, {"ko": "지연", "zh": "延誤", "en": "delay", "level": 2}, {"ko": "해변", "zh": "海邊", "en": "beach", "level": 2}, {"ko": "고속도로", "zh": "高速公路", "en": "expressway", "level": 2}, {"ko": "거리", "zh": "距離", "en": "distance", "level": 2}, {"ko": "신용카드", "zh": "信用卡", "en": "credit card", "level": 2}, {"ko": "교환", "zh": "交換／換貨", "en": "exchange", "level": 2}, {"ko": "디자인", "zh": "設計", "en": "design", "level": 2}, {"ko": "저축", "zh": "儲蓄", "en": "savings", "level": 2}, {"ko": "공과금", "zh": "公共費用（水電等）", "en": "utility bills", "level": 2}, {"ko": "예산", "zh": "預算", "en": "budget", "level": 2}, {"ko": "과목", "zh": "科目", "en": "subject", "level": 2}, {"ko": "장학금", "zh": "獎學金", "en": "scholarship", "level": 2}, {"ko": "연구", "zh": "研究", "en": "research", "level": 2}, {"ko": "이해하다", "zh": "理解", "en": "to understand", "level": 2}, {"ko": "중급", "zh": "中級", "en": "intermediate level", "level": 2}, {"ko": "동아리", "zh": "社團", "en": "club", "level": 2}, {"ko": "습도", "zh": "濕度", "en": "humidity", "level": 2}, {"ko": "지진", "zh": "地震", "en": "earthquake", "level": 2}, {"ko": "천둥", "zh": "雷聲", "en": "thunder", "level": 2}, {"ko": "모래", "zh": "沙子", "en": "sand", "level": 2}, {"ko": "계절", "zh": "季節", "en": "season", "level": 2}, {"ko": "소음", "zh": "噪音", "en": "noise", "level": 2}, {"ko": "경제", "zh": "經濟", "en": "economy", "level": 3}, {"ko": "소비", "zh": "消費", "en": "consumption", "level": 3}, {"ko": "금리", "zh": "利率", "en": "interest rate", "level": 3}, {"ko": "예산안", "zh": "預算案", "en": "budget proposal", "level": 3}, {"ko": "파업", "zh": "罷工", "en": "strike", "level": 3}, {"ko": "유통", "zh": "流通", "en": "distribution", "level": 3}, {"ko": "플랫폼", "zh": "平台", "en": "platform", "level": 3}, {"ko": "의원", "zh": "議員", "en": "legislator", "level": 3}, {"ko": "평등", "zh": "平等", "en": "equality", "level": 3}, {"ko": "고령화", "zh": "高齡化", "en": "aging population", "level": 3}, {"ko": "보도", "zh": "報導", "en": "news report", "level": 3}, {"ko": "대응", "zh": "應對", "en": "response", "level": 3}, {"ko": "판결", "zh": "判決", "en": "judgment", "level": 3}, {"ko": "특허", "zh": "專利", "en": "patent", "level": 3}, {"ko": "보안", "zh": "安全（資安）", "en": "security", "level": 3}, {"ko": "추천", "zh": "推薦", "en": "recommendation", "level": 3}, {"ko": "수리", "zh": "修理", "en": "repair", "level": 3}, {"ko": "백업", "zh": "備份", "en": "backup", "level": 3}, {"ko": "공유", "zh": "分享", "en": "sharing", "level": 3}, {"ko": "전통", "zh": "傳統", "en": "tradition", "level": 3}, {"ko": "문화재", "zh": "文化資產", "en": "cultural heritage", "level": 3}, {"ko": "악기", "zh": "樂器", "en": "musical instrument", "level": 3}, {"ko": "소설", "zh": "小說", "en": "novel", "level": 3}, {"ko": "작품", "zh": "作品", "en": "work of art", "level": 3}, {"ko": "독특하다", "zh": "獨特", "en": "to be unique", "level": 3}, {"ko": "개념", "zh": "概念", "en": "concept", "level": 3}, {"ko": "차이", "zh": "差異", "en": "difference", "level": 3}, {"ko": "효과", "zh": "效果", "en": "effect", "level": 3}, {"ko": "정도", "zh": "程度", "en": "degree", "level": 3}, {"ko": "종류", "zh": "種類", "en": "type", "level": 3}, {"ko": "태도", "zh": "態度", "en": "attitude", "level": 3}, {"ko": "유지", "zh": "維持", "en": "maintenance", "level": 3}, {"ko": "입을 열다", "zh": "開口說話", "en": "to speak up", "level": 3}, {"ko": "겁이 나다", "zh": "害怕", "en": "to get scared", "level": 3}, {"ko": "맛이 나다", "zh": "有味道", "en": "to taste", "level": 3}, {"ko": "대신에", "zh": "代替", "en": "instead of", "level": 3}, {"ko": "스스로", "zh": "自己", "en": "by oneself", "level": 3}, {"ko": "특히", "zh": "特別是", "en": "especially", "level": 3}, {"ko": "배출", "zh": "排放", "en": "emission", "level": 3}, {"ko": "태양광", "zh": "太陽能", "en": "solar power", "level": 3}, {"ko": "녹지", "zh": "綠地", "en": "green space", "level": 3}, {"ko": "해양", "zh": "海洋", "en": "ocean", "level": 3}, {"ko": "채광", "zh": "採光", "en": "daylighting", "level": 3}, {"ko": "실천", "zh": "實踐", "en": "practice", "level": 3}, {"ko": "협력", "zh": "合作", "en": "cooperation", "level": 3}, {"ko": "말투", "zh": "說話語氣", "en": "tone of speech", "level": 3}, {"ko": "부담", "zh": "負擔", "en": "burden", "level": 3}, {"ko": "평가", "zh": "評價", "en": "evaluation", "level": 3}, {"ko": "경력", "zh": "經歷", "en": "career experience", "level": 3}, {"ko": "협상", "zh": "協商", "en": "negotiation", "level": 3}];
+var view = CARDS.slice(), idx = 0, flipped = false;
+function renderCard(){
+  if (!view.length) return;
+  var c = view[idx];
+  document.getElementById('fc-level').textContent = 'TOPIK ' + c.level + ' 級';
+  document.getElementById('fc-front').textContent = c.ko;
+  var back = document.getElementById('fc-back');
+  back.textContent = c.zh + '｜' + c.en;
+  back.style.display = flipped ? 'block' : 'none';
+  document.getElementById('fc-pos').textContent = '第 ' + (idx+1) + ' / ' + view.length + ' 張';
+  document.getElementById('fc-speak').onclick = function(e){ e.stopPropagation(); speak(c.ko); };
+}
+function flipCard(){ flipped = !flipped; renderCard(); }
+function moveCard(d){ idx = (idx + d + view.length) % view.length; flipped = false; renderCard(); }
+function setLevel(l){ view = l ? CARDS.filter(function(c){ return c.level === l; }) : CARDS.slice(); idx = 0; flipped = false; renderCard(); }
+function shuffleCards(){
+  for (var i = view.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = view[i]; view[i] = view[j]; view[j] = t; }
+  idx = 0; flipped = false; renderCard();
+}
+var PROGRESS = [
+  ['alphabet','字母筆順 40 個'],['syllables','音節與發音規則'],
+  ['vocab1','TOPIK 1 單字'],['grammar1','TOPIK 1 文法'],['practice1','測驗 1 級'],
+  ['vocab2','TOPIK 2 單字'],['grammar2','TOPIK 2 文法'],
+  ['vocab3','TOPIK 3 單字'],['grammar3','TOPIK 3 文法與寫作句型'],['practice2','測驗 2–3 級']
+];
+function renderProgress(){
+  var box = document.getElementById('progress-box');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('korean-study-progress') || '{}'); } catch(e) {}
+  box.innerHTML = '';
+  PROGRESS.forEach(function(item){
+    var label = document.createElement('label');
+    label.style.display = 'block'; label.style.padding = '6px 0'; label.style.fontSize = '17px';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = !!saved[item[0]];
+    cb.onchange = function(){
+      saved[item[0]] = cb.checked;
+      try { localStorage.setItem('korean-study-progress', JSON.stringify(saved)); } catch(e) {}
+    };
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(' ' + item[1]));
+    box.appendChild(label);
+  });
+}
+document.addEventListener('DOMContentLoaded', function(){ renderCard(); renderProgress(); });
+</script>
+
+</main>
+<footer><div class="wrap">每天一點點，慢慢累積。화이팅!</div></footer>
+<script src="app.js?v=7"></script>
+</body>
+</html>
