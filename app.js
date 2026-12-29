@@ -52,7 +52,4 @@ var _origSpeak=speak;
 speak=function(text){
   showToast('🔊 播放中：'+text);
   _origSpeak(text);
-  if(currentAudio){
-    currentAudio.addEventListener('error',function(){showToast('⚠️ 語音載入失敗，請檢查網路');});
-  }
 };
