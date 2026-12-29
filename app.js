@@ -41,3 +41,18 @@ document.addEventListener('DOMContentLoaded', function(){
   var boxes = document.querySelectorAll('.stroke-box');
   boxes.forEach(function(b){ b.classList.add('playing'); });
 });
+// 播放狀態提示，方便確認按鈕有沒有反應
+function showToast(msg){
+  var t=document.getElementById('speak-toast');
+  if(!t){t=document.createElement('div');t.id='speak-toast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.25)';document.body.appendChild(t);}
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2500);
+}
+var _origSpeak=speak;
+speak=function(text){
+  showToast('🔊 播放中：'+text);
+  _origSpeak(text);
+  if(currentAudio){
+    currentAudio.addEventListener('error',function(){showToast('⚠️ 語音載入失敗，請檢查網路');});
+  }
+};
