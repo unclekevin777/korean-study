@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小測驗｜韓文學習</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><div class="brand">🇰🇷 韓文學習 <span>TOPIK 1–3</span></div><nav><a href="index.html">首頁</a><a href="alphabet.html">字母筆順</a><a href="syllables.html">音節與發音</a><a href="vocabulary.html">TOPIK 1 單字</a><a href="grammar.html">TOPIK 1 文法</a><a href="practice.html" class=active>小測驗</a></nav></div></header>
+<main class="wrap">
+
+<h1>小測驗（仿 TOPIK I）</h1>
+<p class="lead">共 18 題：前 8 題是聽力（按 🔊 聽題目，可重複聽），後 10 題是閱讀。點選答案後立即判分並顯示解析。</p>
+<p class="score" id="score">已答 0 / 18 題，答對 0 題</p>
+<div id="quiz"></div>
+<script>
+var QUESTIONS = [{"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "저는 학생이에요.", "options": ["我是老師。", "我是學生。", "我是醫生。", "我是朋友。"], "ans": 1, "explain": "학생 是「學生」，이에요 是「是」。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "커피 한 잔 주세요.", "options": ["請給我一杯咖啡。", "咖啡很好喝。", "我不喝咖啡。", "咖啡多少錢？"], "ans": 0, "explain": "한 잔 是「一杯」，주세요 是「請給我」。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "내일 학교에 갈 거예요.", "options": ["昨天去了學校。", "今天在學校。", "明天要去學校。", "不想去學校。"], "ans": 2, "explain": "내일 是「明天」，-(으)ㄹ 거예요 表示將要做的事。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "오늘은 날씨가 추워요.", "options": ["今天天氣很熱。", "今天下雨。", "今天天氣很冷。", "今天風很大。"], "ans": 2, "explain": "춥다 是「冷（天氣）」，추워요 是它的敬語形。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "친구와 영화를 봤어요.", "options": ["和朋友看電影了。", "想和朋友看電影。", "朋友在看電影。", "沒和朋友看電影。"], "ans": 0, "explain": "와 是「和」，봤어요 是「看了」（過去式）。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "시간이 없어서 못 가요.", "options": ["有時間，所以去。", "沒時間，所以去不了。", "不想去。", "已經去了。"], "ans": 1, "explain": "없어서「因為沒有」，못 가요「去不了」。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "이 음식은 맛있어요.", "options": ["這道菜很貴。", "這道菜不好吃。", "這道菜很好吃。", "這道菜很辣。"], "ans": 2, "explain": "맛있다 是「好吃」。"}, {"type": "listen", "q": "聽音檔，選出正確的意思。", "audio": "주말에 여행하고 싶어요.", "options": ["週末去旅行了。", "週末想去旅行。", "週末不能旅行。", "旅行很累。"], "ans": 1, "explain": "-고 싶어요 表示「想要……」。"}, {"type": "read", "q": "저는 대만 사람＿＿＿.（我是台灣人）", "options": ["이에요", "예요", "있어요", "해요"], "ans": 0, "explain": "사람 有收音（ㅁ），用 이에요。"}, {"type": "read", "q": "밥＿＿ 먹어요.（吃飯）", "options": ["이", "가", "을", "를"], "ans": 2, "explain": "밥 有收音，受格助詞用 을。"}, {"type": "read", "q": "도서관＿＿ 공부해요.（在圖書館讀書）", "options": ["에", "에서", "에게", "으로"], "ans": 1, "explain": "動作發生的地點用 에서。"}, {"type": "read", "q": "어제 친구를 ＿＿＿.（昨天見了朋友）", "options": ["만나요", "만났어요", "만날 거예요", "만나고 싶어요"], "ans": 1, "explain": "어제 是「昨天」，要用過去式 만났어요。"}, {"type": "read", "q": "한국어는 어렵＿＿ 재미있어요.（韓文雖然難但有趣）", "options": ["고", "지만", "어서", "면"], "ans": 1, "explain": "轉折「雖然……但是」用 -지만。"}, {"type": "read", "q": "다음 중 「明天」是？", "options": ["어제", "오늘", "내일", "모레"], "ans": 2, "explain": "내일 是「明天」，어제 昨天、오늘 今天、모레 後天。"}, {"type": "read", "q": "「多少錢？」的韓文是？", "options": ["몇 시예요?", "얼마예요?", "어디예요?", "누구예요?"], "ans": 1, "explain": "얼마예요? 問價格；몇 시예요? 問時間。"}, {"type": "read", "q": "저는 커피를 안 ＿＿＿.（我不喝咖啡）", "options": ["마셔요", "마셨어요", "마실 거예요", "마시고 싶어요"], "ans": 0, "explain": "안＋現在式表示「不做」。"}, {"type": "read", "q": "학교에 버스＿＿ 가요.（搭公車去學校）", "options": ["에", "에서", "로", "를"], "ans": 2, "explain": "交通工具用 (으)로，버스 無收音用 로。"}, {"type": "read", "q": "「謝謝」的正確說法是？", "options": ["안녕하세요", "감사합니다", "죄송합니다", "안녕히 가세요"], "ans": 1, "explain": "감사합니다 是「謝謝」；죄송합니다 是「對不起」。"}];
+var answered = 0, correct = 0;
+function renderQuiz(){
+  var box = document.getElementById('quiz');
+  QUESTIONS.forEach(function(q, qi){
+    var card = document.createElement('div'); card.className = 'card';
+    var h = document.createElement('h3');
+    h.textContent = (qi+1) + '. ' + (q.type === 'listen' ? '【聽力】' : '【閱讀】') + q.q;
+    card.appendChild(h);
+    if (q.type === 'listen'){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'speak'; b.textContent = '🔊 播放題目';
+      b.onclick = function(){ speak(q.audio); };
+      card.appendChild(b);
+    }
+    q.options.forEach(function(opt, oi){
+      var btnEl = document.createElement('button');
+      btnEl.type = 'button'; btnEl.className = 'opt';
+      btnEl.textContent = '①②③④'[oi] + ' ' + opt;
+      btnEl.onclick = function(){ answer(card, q, oi, btnEl); };
+      card.appendChild(btnEl);
+    });
+    var ex = document.createElement('div'); ex.className = 'explain';
+    ex.textContent = '解析：' + q.explain + (q.type === 'listen' ? '（音檔內容：' + q.audio + '）' : '');
+    card.appendChild(ex);
+    box.appendChild(card);
+  });
+}
+function answer(card, q, oi, btnEl){
+  if (card.dataset.done) return;
+  card.dataset.done = '1';
+  answered++;
+  var opts = card.querySelectorAll('.opt');
+  opts[q.ans].classList.add('correct');
+  if (oi === q.ans){ correct++; } else { btnEl.classList.add('wrong'); }
+  card.querySelector('.explain').style.display = 'block';
+  document.getElementById('score').textContent =
+    '已答 ' + answered + ' / ' + QUESTIONS.length + ' 題，答對 ' + correct + ' 題' +
+    (answered === QUESTIONS.length ? ' — 完成！' : '');
+}
+document.addEventListener('DOMContentLoaded', renderQuiz);
+</script>
+
+</main>
+<footer><div class="wrap">每天一點點，慢慢累積。화이팅!</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
