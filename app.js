@@ -16,8 +16,19 @@ function speakWithSynth(text){
     setTimeout(function(){ synth.speak(u); }, 60);
   }catch(e){}
 }
+function hasKoreanVoice(){
+  try{
+    if (!('speechSynthesis' in window)) return false;
+    var voices = window.speechSynthesis.getVoices();
+    for (var i=0;i<voices.length;i++){
+      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('ko')===0) return true;
+    }
+  }catch(e){}
+  return false;
+}
 function speak(text){
-  // 先用線上韓文語音（不依賴電腦有沒有裝韓文語音包），失敗再退回瀏覽器內建語音
+  // Kevin 2026-12-30 試聽後選 B：優先用裝置內建韓語聲音（口齒較清楚），沒有韓語聲音的裝置退回線上 Google 語音
+  if (hasKoreanVoice()){ speakWithSynth(text); return; }
   try{
     if (currentAudio){ currentAudio.pause(); currentAudio = null; }
     var url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q=' + encodeURIComponent(text);
